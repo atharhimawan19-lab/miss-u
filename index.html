@@ -1,0 +1,1424 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>I Miss You So Bad ❤️</title>
+    <meta
+      name="description"
+      content="A dark, romantic, and interactive digital love letter for someone you miss so deeply."
+    />
+
+    <!-- Elegant fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;700&family=Poppins:wght@300;400;500;600&display=swap"
+      rel="stylesheet"
+    />
+
+    <!-- Tailwind CDN (required by environment, but layout uses custom CSS) -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+
+    <style>
+      :root {
+        --bg-dark: #020314;
+        --bg-navy: #020617;
+        --bg-purple: #1a102e;
+        --accent-pink: #f472b6;
+        --accent-rose: #fb7185;
+        --accent-purple: #a855f7;
+        --text-soft: #e5e7eb;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+      }
+
+      body {
+        margin: 0;
+        min-height: 100vh;
+        font-family: "Poppins", system-ui, -apple-system, BlinkMacSystemFont,
+          sans-serif;
+        color: var(--text-soft);
+        background:
+          radial-gradient(circle at 10% 0%, #1e293b 0, transparent 58%),
+          radial-gradient(circle at 90% 0%, #4c1d95 0, transparent 55%),
+          radial-gradient(circle at 0% 100%, #7e22ce 0, transparent 50%),
+          radial-gradient(circle at 100% 100%, #1f2937 0, transparent 55%),
+          radial-gradient(circle at 50% 50%, #020617 0, #020314 55%, #000 90%);
+        overflow-x: hidden;
+        position: relative;
+      }
+
+      /* Subtle vignette and gradient glow */
+      body::before {
+        content: "";
+        position: fixed;
+        inset: -20%;
+        background:
+          radial-gradient(
+            circle at 50% -10%,
+            rgba(248, 113, 113, 0.18),
+            transparent 60%
+          ),
+          radial-gradient(
+            circle at -10% 50%,
+            rgba(244, 114, 182, 0.16),
+            transparent 60%
+          ),
+          radial-gradient(
+            circle at 110% 50%,
+            rgba(129, 140, 248, 0.17),
+            transparent 65%
+          );
+        opacity: 0.95;
+        filter: blur(40px);
+        pointer-events: none;
+        z-index: -3;
+      }
+
+      body::after {
+        content: "";
+        position: fixed;
+        inset: 0;
+        background: radial-gradient(circle, transparent 40%, rgba(0, 0, 0, 0.7));
+        pointer-events: none;
+        z-index: -2;
+      }
+
+      .sparkle-layer {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        background-image:
+          radial-gradient(circle at 10% 20%, rgba(255, 255, 255, 0.5) 0, transparent 40%),
+          radial-gradient(circle at 80% 10%, rgba(255, 255, 255, 0.35) 0, transparent 45%),
+          radial-gradient(circle at 60% 80%, rgba(255, 255, 255, 0.4) 0, transparent 55%);
+        opacity: 0.06;
+        mix-blend-mode: screen;
+        z-index: -1;
+      }
+
+      /* Glassmorphism helpers */
+      .glass-card {
+        background: radial-gradient(
+          circle at top left,
+          rgba(255, 255, 255, 0.16),
+          rgba(15, 23, 42, 0.92)
+        );
+        border-radius: 1.75rem;
+        border: 1px solid rgba(148, 163, 184, 0.5);
+        box-shadow:
+          0 24px 80px rgba(15, 23, 42, 0.95),
+          0 0 50px rgba(248, 113, 113, 0.4);
+        backdrop-filter: blur(20px) saturate(130%);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .glass-soft {
+        background: radial-gradient(
+          circle at top left,
+          rgba(255, 255, 255, 0.12),
+          rgba(15, 23, 42, 0.9)
+        );
+        border-radius: 1.5rem;
+        border: 1px solid rgba(148, 163, 184, 0.35);
+        box-shadow:
+          0 20px 70px rgba(15, 23, 42, 0.96),
+          0 0 35px rgba(129, 140, 248, 0.3);
+        backdrop-filter: blur(18px) saturate(150%);
+        position: relative;
+        overflow: hidden;
+      }
+
+      .glass-card::after,
+      .glass-soft::after {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 160 160' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3' stitchTiles='noStitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.35'/%3E%3C/svg%3E");
+        mix-blend-mode: soft-light;
+        opacity: 0.5;
+        pointer-events: none;
+      }
+
+      .gradient-text {
+        background-image: linear-gradient(
+          120deg,
+          #f97373,
+          #fb7185,
+          #f472b6,
+          #a855f7,
+          #f472b6
+        );
+        background-size: 200% 200%;
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        animation: gradient-move 10s ease-in-out infinite alternate;
+      }
+
+      .subtitle-soft {
+        color: rgba(226, 232, 240, 0.9);
+        text-shadow:
+          0 0 20px rgba(251, 113, 133, 0.35),
+          0 0 40px rgba(129, 140, 248, 0.35);
+      }
+
+      .section-label {
+        letter-spacing: 0.32em;
+        text-transform: uppercase;
+        font-size: 0.7rem;
+        color: rgba(209, 213, 219, 0.85);
+      }
+
+      /* Reveal on scroll */
+      .reveal {
+        opacity: 0;
+        transform: translateY(26px) scale(0.97);
+        filter: blur(10px);
+        transition:
+          opacity 0.9s cubic-bezier(0.19, 1, 0.22, 1),
+          transform 0.9s cubic-bezier(0.19, 1, 0.22, 1),
+          filter 1s ease-out;
+      }
+
+      .reveal.visible {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+        filter: blur(0);
+      }
+
+      .reveal.delay-1 {
+        transition-delay: 0.15s;
+      }
+      .reveal.delay-2 {
+        transition-delay: 0.3s;
+      }
+      .reveal.delay-3 {
+        transition-delay: 0.45s;
+      }
+
+      /* Hero */
+      .hero-title {
+        font-family: "Playfair Display", system-ui, serif;
+        font-weight: 600;
+        letter-spacing: 0.04em;
+        text-shadow:
+          0 0 38px rgba(248, 113, 113, 0.7),
+          0 0 72px rgba(129, 140, 248, 0.7);
+      }
+
+      /* Typing effect */
+      .typing-text {
+        min-height: 1.6em;
+        font-size: 1rem;
+        color: rgba(248, 250, 252, 0.95);
+        position: relative;
+      }
+
+      .typing-text::after {
+        content: "";
+        position: absolute;
+        right: -6px;
+        top: 50%;
+        width: 2px;
+        height: 1.1em;
+        background: rgba(248, 250, 252, 0.9);
+        transform: translateY(-50%);
+        animation: blink 0.9s step-end infinite;
+      }
+
+      @keyframes blink {
+        0%,
+        45% {
+          opacity: 1;
+        }
+        50%,
+        100% {
+          opacity: 0;
+        }
+      }
+
+      /* Heartbeat animation */
+      .heartbeat {
+        animation: heartbeat 2.4s ease-in-out infinite;
+        transform-origin: center;
+      }
+
+      @keyframes heartbeat {
+        0% {
+          transform: scale(1);
+        }
+        15% {
+          transform: scale(1.12);
+        }
+        30% {
+          transform: scale(0.98);
+        }
+        45% {
+          transform: scale(1.08);
+        }
+        60% {
+          transform: scale(1);
+        }
+        100% {
+          transform: scale(1);
+        }
+      }
+
+      /* Love counter */
+      .counter-grid {
+        display: grid;
+        grid-template-columns: repeat(4, minmax(0, 1fr));
+        gap: 0.9rem;
+      }
+
+      @media (max-width: 640px) {
+        .counter-grid {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
+      }
+
+      .counter-item {
+        position: relative;
+        border-radius: 1.2rem;
+        padding: 0.8rem 0.75rem;
+        background: radial-gradient(
+          circle at top left,
+          rgba(249, 115, 129, 0.18),
+          rgba(15, 23, 42, 0.9)
+        );
+        border: 1px solid rgba(148, 163, 184, 0.45);
+        box-shadow:
+          0 16px 45px rgba(15, 23, 42, 0.9),
+          0 0 26px rgba(248, 113, 113, 0.5);
+        overflow: hidden;
+      }
+
+      .counter-item::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: radial-gradient(
+          circle at top center,
+          rgba(255, 255, 255, 0.14),
+          transparent 65%
+        );
+        opacity: 0;
+        transform: translateY(20%);
+        transition: 0.9s ease-out;
+      }
+
+      .counter-item:hover::before {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .counter-value {
+        font-family: "Playfair Display", system-ui, serif;
+        font-size: clamp(1.5rem, 3vw, 2rem);
+        letter-spacing: 0.08em;
+        text-shadow:
+          0 0 16px rgba(248, 113, 113, 0.9),
+          0 0 28px rgba(129, 140, 248, 0.8);
+      }
+
+      .counter-label {
+        font-size: 0.78rem;
+        letter-spacing: 0.24em;
+        text-transform: uppercase;
+        color: rgba(226, 232, 240, 0.9);
+      }
+
+      /* Floating hearts background */
+      .bg-heart {
+        position: fixed;
+        bottom: -40px;
+        font-size: 18px;
+        color: rgba(248, 113, 113, 0.85);
+        text-shadow:
+          0 0 10px rgba(248, 113, 113, 0.9),
+          0 0 28px rgba(129, 140, 248, 0.8);
+        animation: float-heart linear forwards;
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      @keyframes float-heart {
+        0% {
+          transform: translateY(0) translateX(0) scale(0.8) rotate(0deg);
+          opacity: 0;
+        }
+        15% {
+          opacity: 0.9;
+        }
+        80% {
+          opacity: 1;
+        }
+        100% {
+          transform: translateY(-120vh) translateX(var(--drift, 40px))
+            scale(1.3) rotate(18deg);
+          opacity: 0;
+        }
+      }
+
+      /* Sparkle particles */
+      .sparkle-dot {
+        position: fixed;
+        width: 4px;
+        height: 4px;
+        border-radius: 50%;
+        background: radial-gradient(circle, #fff 0, rgba(255, 255, 255, 0.1) 70%);
+        box-shadow:
+          0 0 12px rgba(255, 255, 255, 0.6),
+          0 0 26px rgba(248, 113, 113, 0.7);
+        pointer-events: none;
+        animation: sparkle 5s ease-in-out infinite;
+        z-index: 0;
+      }
+
+      @keyframes sparkle {
+        0%,
+        100% {
+          opacity: 0;
+          transform: translateY(0) scale(0.4);
+        }
+        20% {
+          opacity: 1;
+          transform: translateY(-6px) scale(1);
+        }
+        60% {
+          opacity: 0.6;
+          transform: translateY(4px) scale(0.6);
+        }
+      }
+
+      /* Mouse-follow glow */
+      .cursor-glow {
+        position: fixed;
+        width: 260px;
+        height: 260px;
+        border-radius: 999px;
+        background: radial-gradient(
+          circle,
+          rgba(248, 113, 113, 0.28),
+          rgba(56, 189, 248, 0.02)
+        );
+        mix-blend-mode: screen;
+        filter: blur(30px);
+        pointer-events: none;
+        opacity: 0;
+        transform: translate3d(-999px, -999px, 0);
+        transition: opacity 0.2s ease-out;
+        z-index: -1;
+      }
+
+      /* Random floating love messages */
+      .love-message-layer {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      .floating-message {
+        position: absolute;
+        max-width: 220px;
+        font-size: 0.8rem;
+        color: rgba(248, 250, 252, 0.9);
+        padding: 0.6rem 0.8rem;
+        border-radius: 999px;
+        background: radial-gradient(
+          circle at top left,
+          rgba(248, 113, 113, 0.24),
+          rgba(15, 23, 42, 0.9)
+        );
+        border: 1px solid rgba(248, 113, 113, 0.5);
+        box-shadow:
+          0 14px 40px rgba(15, 23, 42, 0.9),
+          0 0 26px rgba(248, 113, 113, 0.6);
+        opacity: 0;
+        transform: translateY(16px);
+        animation: float-message 10s ease-out forwards;
+      }
+
+      @keyframes float-message {
+        0% {
+          opacity: 0;
+          transform: translateY(16px) scale(0.95);
+        }
+        10% {
+          opacity: 1;
+          transform: translateY(0) scale(1);
+        }
+        80% {
+          opacity: 0.9;
+          transform: translateY(-8px) scale(1.02);
+        }
+        100% {
+          opacity: 0;
+          transform: translateY(-18px) scale(0.97);
+        }
+      }
+
+      /* Heart rain on click */
+      .rain-heart {
+        position: fixed;
+        top: -40px;
+        font-size: 18px;
+        color: rgba(248, 113, 113, 0.9);
+        text-shadow:
+          0 0 12px rgba(248, 113, 113, 0.92),
+          0 0 28px rgba(129, 140, 248, 0.85);
+        pointer-events: none;
+        animation: heart-rain linear forwards;
+        z-index: 5;
+      }
+
+      @keyframes heart-rain {
+        0% {
+          transform: translateY(0) translateX(0) scale(0.8) rotate(0deg);
+          opacity: 1;
+        }
+        80% {
+          opacity: 0.95;
+        }
+        100% {
+          transform: translateY(110vh) translateX(var(--drift, 0)) scale(1.2)
+            rotate(18deg);
+          opacity: 0;
+        }
+      }
+
+      /* Burst hearts when opening modal */
+      .burst-heart {
+        position: fixed;
+        font-size: 20px;
+        color: rgba(248, 113, 113, 0.95);
+        text-shadow:
+          0 0 10px rgba(248, 113, 113, 0.9),
+          0 0 26px rgba(129, 140, 248, 0.9);
+        pointer-events: none;
+        animation: heart-burst 0.9s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+        z-index: 50;
+      }
+
+      @keyframes heart-burst {
+        0% {
+          transform: translate(0, 0) scale(0.2) rotate(0deg);
+          opacity: 1;
+        }
+        70% {
+          transform: translate(var(--tx), var(--ty)) scale(1.4) rotate(24deg);
+          opacity: 1;
+        }
+        100% {
+          transform: translate(
+              calc(var(--tx) * 1.3),
+              calc(var(--ty) * 1.3)
+            )
+            scale(0.4) rotate(35deg);
+          opacity: 0;
+        }
+      }
+
+      /* Memories timeline */
+      .timeline {
+        position: relative;
+        padding-left: 1.6rem;
+      }
+
+      .timeline::before {
+        content: "";
+        position: absolute;
+        left: 0.7rem;
+        top: 0.5rem;
+        bottom: 0.5rem;
+        width: 2px;
+        background: linear-gradient(
+          to bottom,
+          rgba(148, 163, 184, 0.2),
+          rgba(248, 113, 113, 0.9)
+        );
+      }
+
+      .memory-card {
+        position: relative;
+        margin-bottom: 1.4rem;
+        padding: 1rem 1.1rem 1.1rem 1.1rem;
+        border-radius: 1.25rem;
+        background: radial-gradient(
+          circle at top left,
+          rgba(248, 113, 113, 0.2),
+          rgba(15, 23, 42, 0.9)
+        );
+        border: 1px solid rgba(148, 163, 184, 0.65);
+        box-shadow:
+          0 18px 55px rgba(15, 23, 42, 0.95),
+          0 0 30px rgba(129, 140, 248, 0.45);
+        cursor: default;
+        overflow: hidden;
+        transition:
+          transform 0.35s cubic-bezier(0.19, 1, 0.22, 1),
+          box-shadow 0.35s ease-out,
+          border-color 0.35s ease-out;
+      }
+
+      .memory-card::before {
+        content: "";
+        position: absolute;
+        left: -0.75rem;
+        top: 1.1rem;
+        width: 0.8rem;
+        height: 0.8rem;
+        border-radius: 999px;
+        background: radial-gradient(circle, #fecaca, #fb7185);
+        box-shadow:
+          0 0 18px rgba(248, 113, 113, 0.9),
+          0 0 32px rgba(129, 140, 248, 0.9);
+      }
+
+      .memory-card:hover {
+        transform: translateY(-6px) translateX(4px) scale(1.01);
+        box-shadow:
+          0 26px 80px rgba(15, 23, 42, 1),
+          0 0 42px rgba(248, 113, 113, 0.8);
+        border-color: rgba(248, 113, 113, 0.95);
+      }
+
+      .memory-time {
+        font-size: 0.75rem;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        color: rgba(209, 213, 219, 0.95);
+        margin-bottom: 0.25rem;
+      }
+
+      .memory-title {
+        font-size: 1rem;
+        font-weight: 600;
+        color: rgba(248, 250, 252, 0.98);
+        margin-bottom: 0.2rem;
+      }
+
+      .memory-text {
+        font-size: 0.86rem;
+        color: rgba(226, 232, 240, 0.9);
+      }
+
+      /* Button */
+      .heart-button {
+        position: relative;
+        border-radius: 999px;
+        padding: 0.9rem 2.8rem;
+        font-size: 0.85rem;
+        letter-spacing: 0.26em;
+        text-transform: uppercase;
+        font-weight: 600;
+        color: #020617;
+        background: radial-gradient(circle at 10% 0%, #fecaca, #fb7185);
+        background-size: 180% 180%;
+        border: 1px solid rgba(254, 226, 226, 0.85);
+        box-shadow:
+          0 22px 60px rgba(15, 23, 42, 1),
+          0 0 40px rgba(248, 113, 113, 0.9);
+        cursor: pointer;
+        overflow: hidden;
+        transition:
+          transform 0.28s cubic-bezier(0.19, 1, 0.22, 1),
+          box-shadow 0.28s ease-out,
+          background-position 0.5s ease-out,
+          filter 0.25s ease-out;
+      }
+
+      .heart-button::before {
+        content: "";
+        position: absolute;
+        inset: -120%;
+        background: conic-gradient(
+          from 180deg,
+          rgba(255, 255, 255, 0),
+          rgba(255, 255, 255, 0.7),
+          rgba(255, 255, 255, 0)
+        );
+        opacity: 0;
+        transform: rotate(0deg);
+        transition: opacity 0.35s ease-out;
+      }
+
+      .heart-button:hover {
+        transform: translateY(-3px) scale(1.03);
+        box-shadow:
+          0 30px 90px rgba(15, 23, 42, 1),
+          0 0 55px rgba(248, 113, 113, 1);
+        background-position: 100% 0;
+        filter: brightness(1.06);
+      }
+
+      .heart-button:hover::before {
+        opacity: 1;
+        animation: spin-glow 1.5s linear infinite;
+      }
+
+      .heart-button:active {
+        transform: translateY(1px) scale(0.97);
+        box-shadow:
+          0 10px 30px rgba(15, 23, 42, 1),
+          0 0 26px rgba(248, 113, 113, 0.9);
+      }
+
+      @keyframes spin-glow {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      /* Modal */
+      .modal-overlay {
+        position: fixed;
+        inset: 0;
+        background: radial-gradient(
+          circle at top,
+          rgba(248, 113, 113, 0.28),
+          rgba(15, 23, 42, 0.96)
+        );
+        backdrop-filter: blur(22px);
+        display: none;
+        align-items: center;
+        justify-content: center;
+        z-index: 40;
+      }
+
+      .modal-overlay.visible {
+        display: flex;
+      }
+
+      .modal-card {
+        max-width: 480px;
+        margin: 0 1.25rem;
+        background: radial-gradient(
+          circle at top left,
+          rgba(255, 255, 255, 0.18),
+          rgba(15, 23, 42, 0.96)
+        );
+        border-radius: 1.9rem;
+        border: 1px solid rgba(254, 226, 226, 0.7);
+        box-shadow:
+          0 28px 90px rgba(15, 23, 42, 1),
+          0 0 50px rgba(248, 113, 113, 0.9);
+        padding: 2.3rem 2rem 1.9rem 2rem;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+        opacity: 0;
+        transform: translateY(20px) scale(0.92);
+        transition:
+          opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+          transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      .modal-card.visible {
+        opacity: 1;
+        transform: translateY(0) scale(1);
+      }
+
+      .modal-card::before {
+        content: "";
+        position: absolute;
+        inset: -40%;
+        background:
+          radial-gradient(circle at 0% 0%, rgba(248, 113, 113, 0.5), transparent 50%),
+          radial-gradient(circle at 100% 100%, rgba(129, 140, 248, 0.5), transparent 55%);
+        mix-blend-mode: screen;
+        opacity: 0.28;
+      }
+
+      .modal-close {
+        position: absolute;
+        top: 0.9rem;
+        right: 0.9rem;
+        width: 2.1rem;
+        height: 2.1rem;
+        border-radius: 999px;
+        border: 1px solid rgba(254, 226, 226, 0.6);
+        background: rgba(15, 23, 42, 0.78);
+        color: rgba(248, 250, 252, 0.95);
+        display: grid;
+        place-items: center;
+        font-size: 0.9rem;
+        cursor: pointer;
+        z-index: 1;
+        transition:
+          background 0.2s ease-out,
+          transform 0.2s ease-out,
+          box-shadow 0.2s ease-out;
+      }
+
+      .modal-close:hover {
+        background: rgba(248, 113, 113, 0.9);
+        box-shadow:
+          0 0 18px rgba(248, 113, 113, 0.9),
+          0 0 26px rgba(129, 140, 248, 0.8);
+        transform: translateY(-1px);
+      }
+
+      /* Footer */
+      .footer-gradient {
+        background: linear-gradient(
+          120deg,
+          rgba(15, 23, 42, 0.95),
+          rgba(15, 23, 42, 0.98),
+          rgba(15, 23, 42, 0.95)
+        );
+        border-top: 1px solid rgba(31, 41, 55, 0.9);
+        box-shadow: 0 -18px 60px rgba(0, 0, 0, 1);
+      }
+
+      .footer-text {
+        background-image: linear-gradient(
+          90deg,
+          #fecaca,
+          #fb7185,
+          #a855f7,
+          #f472b6,
+          #fecaca
+        );
+        background-size: 220% 220%;
+        -webkit-background-clip: text;
+        background-clip: text;
+        color: transparent;
+        animation: gradient-move 14s linear infinite;
+      }
+
+      @keyframes gradient-move {
+        0% {
+          background-position: 0% 50%;
+        }
+        50% {
+          background-position: 100% 50%;
+        }
+        100% {
+          background-position: 0% 50%;
+        }
+      }
+
+      /* Utility: soft float */
+      .float-soft {
+        animation: float-soft 12s ease-in-out infinite alternate;
+      }
+
+      @keyframes float-soft {
+        0% {
+          transform: translateY(0px) translateX(0px);
+        }
+        50% {
+          transform: translateY(-10px) translateX(4px);
+        }
+        100% {
+          transform: translateY(-4px) translateX(-3px);
+        }
+      }
+
+      main,
+      header,
+      footer,
+      section {
+        position: relative;
+        z-index: 1;
+      }
+    </style>
+  </head>
+
+  <body class="text-white">
+    <!-- Background sparkles -->
+    <div class="sparkle-layer"></div>
+    <!-- Mouse-follow glow -->
+    <div id="cursor-glow" class="cursor-glow"></div>
+    <!-- Layer for random love messages -->
+    <div id="love-messages" class="love-message-layer"></div>
+
+    <!-- Header (simple, minimal) -->
+    <header class="w-full pt-4 px-4 fixed top-0 left-0 z-20">
+      <div class="max-w-6xl mx-auto flex items-center justify-between">
+        <div
+          class="glass-soft px-4 py-2 rounded-2xl flex items-center gap-2 backdrop-blur-md"
+        >
+          <span class="text-lg">💌</span>
+          <span class="section-label">Digital Love Letter</span>
+        </div>
+        <nav class="hidden sm:flex gap-4 text-[0.7rem] tracking-[0.22em]">
+          <a href="#hero" class="uppercase text-slate-200/80 hover:text-white"
+            >Home</a
+          >
+          <a href="#special" class="uppercase text-slate-200/80 hover:text-white"
+            >Feelings</a
+          >
+          <a href="#memories" class="uppercase text-slate-200/80 hover:text-white"
+            >Memories</a
+          >
+          <a href="#open-heart" class="uppercase text-slate-200/80 hover:text-white"
+            >Heart</a
+          >
+        </nav>
+      </div>
+    </header>
+
+    <main>
+      <!-- Hero Section -->
+      <section
+        id="hero"
+        class="min-h-screen flex items-center justify-center px-4 pt-28 pb-20"
+      >
+        <div class="max-w-5xl mx-auto grid gap-10 md:grid-cols-[1.3fr_1fr]">
+          <!-- Left side: text -->
+          <div class="space-y-6 reveal">
+            <p class="section-label mb-1">From my heart to your screen</p>
+            <h1
+              class="hero-title gradient-text text-[2.4rem] sm:text-5xl md:text-6xl leading-tight heartbeat"
+            >
+              I Miss You So Bad ❤️
+            </h1>
+            <p
+              class="subtitle-soft text-sm sm:text-base md:text-lg max-w-xl mt-1"
+            >
+              No matter how far you are, you&apos;re always in my heart.
+            </p>
+
+            <div class="mt-4">
+              <p
+                class="text-xs uppercase tracking-[0.3em] text-slate-200/80 mb-2"
+              >
+                what my heart keeps whispering
+              </p>
+              <p id="typing-text" class="typing-text"></p>
+            </div>
+
+            <!-- Heartfelt note (no countdown) -->
+            <div class="mt-6 glass-soft px-4 py-4 sm:px-5 sm:py-5 float-soft">
+              <p
+                class="text-[0.68rem] sm:text-xs uppercase tracking-[0.26em] text-slate-200/80 mb-2"
+              >
+                When I think about you
+              </p>
+              <p class="text-sm sm:text-base text-slate-100/85 leading-relaxed">
+                I don&apos;t want to count the days or the hours. I just know that
+                every moment without you feels a little quieter, a little
+                colder, and a little more full of missing you.
+              </p>
+            </div>
+          </div>
+
+          <!-- Right side: decorative love card -->
+          <div class="reveal delay-2">
+            <div class="glass-card p-6 sm:p-7 md:p-8 h-full flex flex-col">
+              <div
+                class="absolute -top-24 -left-24 w-60 h-60 rounded-full bg-pink-500/20 blur-3xl"
+              ></div>
+              <div
+                class="absolute -bottom-24 -right-10 w-72 h-72 rounded-full bg-purple-500/30 blur-3xl"
+              ></div>
+              <div class="relative flex-1 flex flex-col justify-between">
+                <div>
+                  <p
+                    class="text-xs uppercase tracking-[0.32em] text-slate-200/90 mb-3"
+                  >
+                    heartbeat journal
+                  </p>
+                  <p class="text-sm text-slate-100/90 mb-3">
+                    This page is a little universe where I can say what I
+                    sometimes can&apos;t put into words out loud.
+                  </p>
+                  <p class="text-sm text-slate-100/90">
+                    If you could listen closely to the silence between my
+                    messages, you would hear it say:
+                  </p>
+                </div>
+                <p
+                  class="mt-5 text-lg sm:text-xl font-medium gradient-text heartbeat"
+                >
+                  "I miss you more than I can explain, and more than you&apos;ll ever
+                  know."
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Special Romantic Section -->
+      <section id="special" class="px-4 pb-20">
+        <div class="max-w-4xl mx-auto">
+          <div class="reveal">
+            <div class="glass-card px-6 sm:px-9 py-8 sm:py-10">
+              <p class="section-label mb-2">From my lonely nights</p>
+              <h2
+                class="gradient-text text-2xl sm:text-3xl md:text-4xl font-semibold mb-4"
+              >
+                When distance feels heavier than words
+              </h2>
+              <p
+                class="text-sm sm:text-base text-slate-100/90 leading-relaxed mb-2"
+              >
+                Every day feels incomplete without you. Distance may keep us
+                apart, but my heart never stops thinking about you.
+              </p>
+              <p class="text-sm sm:text-base text-slate-100/85 leading-relaxed">
+                I miss the way your presence softens my worries, the way your
+                voice makes ordinary moments feel special, and the way your
+                laughter turns the darkest days into something I can handle.
+                Until I can hold you again, I&apos;ll hold on to these feelings and
+                send them to you through this little corner of the internet.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- Memory Section -->
+      <section id="memories" class="px-4 pb-20">
+        <div class="max-w-6xl mx-auto grid gap-10 md:grid-cols-[1.15fr_1.25fr]">
+          <div class="reveal">
+            <p class="section-label mb-2">our little universe</p>
+            <h2
+              class="gradient-text text-2xl sm:text-3xl md:text-4xl font-semibold mb-3"
+            >
+              Memories I keep replaying
+            </h2>
+            <p class="text-sm sm:text-base text-slate-100/85 max-w-xl">
+              Even when the world gets noisy, my heart always finds its way back
+              to the moments we shared—soft, simple, and unforgettable.
+            </p>
+          </div>
+          <div class="timeline reveal delay-2">
+            <!-- Sample memory cards -->
+            <article class="memory-card">
+              <p class="memory-time">First late-night talk</p>
+              <h3 class="memory-title">When the time disappeared</h3>
+              <p class="memory-text">
+                We talked until we forgot the clock. The world was sleeping, but
+                my heart was wide awake, secretly hoping the conversation would
+                never end.
+              </p>
+            </article>
+
+            <article class="memory-card">
+              <p class="memory-time">Your unexpected message</p>
+              <h3 class="memory-title">"I thought of you today"</h3>
+              <p class="memory-text">
+                That one simple text lit up my whole day. It felt like you had
+                reached across all the distance just to tap my heart and say,
+                "hey, I&apos;m still here."
+              </p>
+            </article>
+
+            <article class="memory-card">
+              <p class="memory-time">Our shared laughter</p>
+              <h3 class="memory-title">When my worries disappeared</h3>
+              <p class="memory-text">
+                I still remember how your laugh made everything feel lighter. I
+                replay that sound in my head on the nights when the silence
+                feels too loud.
+              </p>
+            </article>
+
+            <article class="memory-card">
+              <p class="memory-time">Right now</p>
+              <h3 class="memory-title">Me, missing you</h3>
+              <p class="memory-text">
+                This exact moment is also a memory in the making—me, writing
+                this, thinking of you, counting the hours until I can see your
+                smile again.
+              </p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- Open Heart Section -->
+      <section id="open-heart" class="px-4 pb-24">
+        <div class="max-w-3xl mx-auto text-center">
+          <div class="glass-soft px-6 sm:px-9 py-9 sm:py-10 reveal">
+            <p class="section-label mb-3">touch to feel my heart</p>
+            <h2
+              class="gradient-text text-2xl sm:text-3xl md:text-4xl font-semibold mb-4"
+            >
+              If you could open my chest and read my thoughts,
+            </h2>
+            <p class="text-sm sm:text-base text-slate-100/85 mb-6">
+              you would see your name written between every heartbeat, every
+              breath, every second that passes without you here.
+            </p>
+            <button id="open-heart-button" class="heart-button heartbeat">
+              Open My Heart ❤️
+            </button>
+            <p class="mt-4 text-[0.7rem] sm:text-xs text-slate-300/80">
+              (Click anywhere on the page to see how my feelings fall like
+              heart-shaped rain.)
+            </p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- Modal -->
+    <div id="heart-modal" class="modal-overlay">
+      <div class="modal-card">
+        <button id="modal-close" class="modal-close">✕</button>
+        <div class="relative z-10">
+          <p class="section-label mb-2">from the deepest part of me</p>
+          <h2
+            class="gradient-text text-2xl sm:text-3xl font-semibold mb-3 heartbeat"
+          >
+            My heart is already with you
+          </h2>
+          <p class="text-sm sm:text-base text-slate-100/90 mb-3">
+            Even if my hands can&apos;t hold you right now, my heart has never
+            stopped reaching for you. It misses your warmth, your presence, and
+            the quiet comfort of just knowing you&apos;re near.
+          </p>
+          <p class="text-sm sm:text-base text-slate-100/90 mb-5">
+            Until the day distance becomes just a story we tell, I&apos;ll keep
+            loving you across every mile, every night, and every heartbeat in
+            between.
+          </p>
+          <button id="modal-ok" class="heart-button text-[0.7rem]">
+            One day, we&apos;ll close this distance 💞
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer-gradient mt-10">
+      <div
+        class="max-w-6xl mx-auto px-4 py-6 flex flex-col sm:flex-row items-center justify-between gap-3"
+      >
+        <p
+          class="footer-text text-[0.7rem] sm:text-xs md:text-sm tracking-[0.32em] uppercase text-center"
+        >
+          No distance can change how much I love and miss you.
+        </p>
+        <p class="text-[0.7rem] sm:text-xs text-slate-300/80 text-center">
+          This page will keep counting every second my heart spends missing you.
+        </p>
+      </div>
+    </footer>
+
+    <!-- JavaScript: typing effect, counters, animations, modal, and effects -->
+    <script>
+      // Helper to get element by id
+      function $(id) {
+        return document.getElementById(id);
+      }
+
+      document.addEventListener("DOMContentLoaded", function () {
+        // ==============================
+        // Scroll-based reveal animations
+        // ==============================
+        const revealEls = document.querySelectorAll(".reveal");
+
+        if ("IntersectionObserver" in window) {
+          const obs = new IntersectionObserver(
+            (entries, observer) => {
+              entries.forEach((entry) => {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add("visible");
+                  observer.unobserve(entry.target);
+                }
+              });
+            },
+            { threshold: 0.18, rootMargin: "0px 0px -10% 0px" }
+          );
+
+          revealEls.forEach((el) => obs.observe(el));
+        } else {
+          revealEls.forEach((el) => el.classList.add("visible"));
+        }
+
+        // ==============================
+        // Typing effect
+        // ==============================
+        const typingTarget = $("typing-text");
+        const typingPhrases = [
+          "I miss your smile...",
+          "I miss your voice...",
+          "I miss our memories...",
+          "I miss you every second...",
+        ];
+        let phraseIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+
+        function tickTyping() {
+          if (!typingTarget) return;
+
+          const current = typingPhrases[phraseIndex];
+          const fullLength = current.length;
+
+          if (!isDeleting) {
+            charIndex++;
+          } else {
+            charIndex--;
+          }
+
+          const visibleText = current.substring(0, charIndex);
+          typingTarget.textContent = visibleText;
+
+          let delay = isDeleting ? 60 : 80;
+
+          if (!isDeleting && charIndex === fullLength) {
+            delay = 1400;
+            isDeleting = true;
+          } else if (isDeleting && charIndex === 0) {
+            isDeleting = false;
+            phraseIndex = (phraseIndex + 1) % typingPhrases.length;
+            delay = 500;
+          }
+
+          setTimeout(tickTyping, delay);
+        }
+
+        tickTyping();
+
+        // ==============================
+        // (Love counter removed by request)
+        // ==============================
+
+        // ==============================
+        // Background floating hearts
+        // ==============================
+        function createFloatingHeart() {
+          const heart = document.createElement("div");
+          heart.className = "bg-heart";
+          heart.textContent = Math.random() > 0.5 ? "💗" : "❤️";
+          const size = 16 + Math.random() * 18;
+          heart.style.fontSize = `${size}px`;
+          heart.style.left = `${Math.random() * 100}vw`;
+
+          const duration = 9 + Math.random() * 9;
+          heart.style.animationDuration = `${duration}s`;
+          heart.style.setProperty(
+            "--drift",
+            `${(Math.random() - 0.5) * 120}px`
+          );
+
+          document.body.appendChild(heart);
+
+          setTimeout(() => heart.remove(), (duration + 2) * 1000);
+        }
+
+        setInterval(() => {
+          if (document.hidden) return;
+          const existing = document.querySelectorAll(".bg-heart");
+          if (existing.length > 35) return;
+          createFloatingHeart();
+        }, 1200);
+
+        // ==============================
+        // Sparkle particle system
+        // ==============================
+        function createSparkle() {
+          const dot = document.createElement("div");
+          dot.className = "sparkle-dot";
+          dot.style.left = `${Math.random() * 100}vw`;
+          dot.style.top = `${Math.random() * 100}vh`;
+          const duration = 4 + Math.random() * 4;
+          dot.style.animationDuration = `${duration}s`;
+          document.body.appendChild(dot);
+          setTimeout(() => dot.remove(), (duration + 2) * 1000);
+        }
+
+        setInterval(() => {
+          if (document.hidden) return;
+          const existing = document.querySelectorAll(".sparkle-dot");
+          if (existing.length > 20) return;
+          createSparkle();
+        }, 900);
+
+        // ==============================
+        // Mouse-follow glow
+        // ==============================
+        const cursorGlow = $("cursor-glow");
+        let glowTimeout;
+
+        document.addEventListener("mousemove", (event) => {
+          if (!cursorGlow) return;
+          const { clientX: x, clientY: y } = event;
+          cursorGlow.style.transform = `translate3d(${x - 130}px, ${y - 130}px, 0)`;
+          cursorGlow.style.opacity = "1";
+
+          clearTimeout(glowTimeout);
+          glowTimeout = setTimeout(() => {
+            cursorGlow.style.opacity = "0";
+          }, 400);
+        });
+
+        // ==============================
+        // Random floating love messages
+        // ==============================
+        const messagesLayer = $("love-messages");
+        const loveMessages = [
+          "I wish you were here right now.",
+          "My day feels softer when I think of you.",
+          "Some songs hurt because they remind me of you.",
+          "If missing you was a language, my heart would be fluent.",
+          "Every star I see looks a little like your eyes.",
+          "The distance is big, but my love is bigger.",
+        ];
+
+        function createLoveMessage() {
+          if (!messagesLayer || document.hidden) return;
+
+          const msg = document.createElement("div");
+          msg.className = "floating-message";
+          msg.textContent =
+            loveMessages[Math.floor(Math.random() * loveMessages.length)];
+
+          const top = 20 + Math.random() * 55; // 20% - 75%
+          const left = 8 + Math.random() * 70; // 8% - 78%
+          msg.style.top = `${top}vh`;
+          msg.style.left = `${left}vw`;
+
+          messagesLayer.appendChild(msg);
+          setTimeout(() => msg.remove(), 10000);
+        }
+
+        setInterval(createLoveMessage, 7000);
+
+        // ==============================
+        // Heart rain on any click
+        // ==============================
+        function heartRain() {
+          const count = 16 + Math.floor(Math.random() * 12);
+          for (let i = 0; i < count; i++) {
+            const heart = document.createElement("div");
+            heart.className = "rain-heart";
+            heart.textContent = Math.random() > 0.5 ? "💖" : "💕";
+
+            const left = Math.random() * 100;
+            heart.style.left = `${left}vw`;
+
+            const size = 16 + Math.random() * 18;
+            heart.style.fontSize = `${size}px`;
+
+            const duration = 2.5 + Math.random() * 1.7;
+            const delay = Math.random() * 0.6;
+            heart.style.animationDuration = `${duration}s`;
+            heart.style.animationDelay = `${delay}s`;
+            heart.style.setProperty(
+              "--drift",
+              `${(Math.random() - 0.5) * 60}px`
+            );
+
+            document.body.appendChild(heart);
+            setTimeout(() => heart.remove(), (duration + delay + 0.5) * 1000);
+          }
+        }
+
+        document.addEventListener("click", () => {
+          heartRain();
+        });
+
+        // ==============================
+        // Heart burst for the button / modal
+        // ==============================
+        function heartBurstAt(x, y) {
+          const count = 26;
+          for (let i = 0; i < count; i++) {
+            const heart = document.createElement("div");
+            heart.className = "burst-heart";
+            const variant = i % 3;
+            heart.textContent =
+              variant === 0 ? "💗" : variant === 1 ? "❤️" : "💕";
+
+            const angle =
+              (Math.PI * 2 * i) / count + (Math.random() - 0.5) * 0.8;
+            const distance = 70 + Math.random() * 130;
+            const tx = Math.cos(angle) * distance;
+            const ty = Math.sin(angle) * distance;
+            heart.style.setProperty("--tx", `${tx}px`);
+            heart.style.setProperty("--ty", `${ty}px`);
+            heart.style.left = `${x}px`;
+            heart.style.top = `${y}px`;
+
+            document.body.appendChild(heart);
+            heart.addEventListener("animationend", () => heart.remove());
+          }
+        }
+
+        // ==============================
+        // Modal open/close logic
+        // ==============================
+        const openHeartBtn = $("open-heart-button");
+        const modal = $("heart-modal");
+        const modalCard = modal ? modal.querySelector(".modal-card") : null;
+        const modalClose = $("modal-close");
+        const modalOk = $("modal-ok");
+
+        function openModal(fromEvent) {
+          if (!modal || !modalCard) return;
+          modal.classList.add("visible");
+
+          // allow layout to apply
+          requestAnimationFrame(() => {
+            modalCard.classList.add("visible");
+          });
+
+          if (fromEvent) {
+            const rect = fromEvent.target.getBoundingClientRect();
+            const x = rect.left + rect.width / 2;
+            const y = rect.top + rect.height / 2;
+            heartBurstAt(x, y);
+          }
+
+          // Extra hearts for drama
+          setTimeout(heartRain, 200);
+        }
+
+        function closeModal() {
+          if (!modal || !modalCard) return;
+          modalCard.classList.remove("visible");
+          setTimeout(() => {
+            modal.classList.remove("visible");
+          }, 450);
+        }
+
+        if (openHeartBtn) {
+          openHeartBtn.addEventListener("click", (event) => {
+            event.stopPropagation();
+            openModal(event);
+          });
+        }
+
+        if (modalClose) {
+          modalClose.addEventListener("click", (event) => {
+            event.stopPropagation();
+            closeModal();
+          });
+        }
+
+        if (modalOk) {
+          modalOk.addEventListener("click", (event) => {
+            event.stopPropagation();
+            closeModal();
+          });
+        }
+
+        if (modal) {
+          modal.addEventListener("click", (event) => {
+            if (event.target === modal) {
+              closeModal();
+            }
+          });
+        }
+      });
+    </script>
+  </body>
+</html>
